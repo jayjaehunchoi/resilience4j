@@ -41,10 +41,7 @@ public class CallNotPermittedException extends RuntimeException {
         boolean writableStackTraceEnabled = circuitBreaker.getCircuitBreakerConfig()
             .isWritableStackTraceEnabled();
 
-        String message = String
-            .format("CircuitBreaker '%s' is %s and does not permit further calls",
-                circuitBreaker.getName(), circuitBreaker.getState());
-
+        String message = "CircuitBreaker '" + circuitBreaker.getName() + "' is" + circuitBreaker.getState() +  "and does not permit further calls";
         return new CallNotPermittedException(circuitBreaker, message, writableStackTraceEnabled);
     }
 
